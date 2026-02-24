@@ -1,0 +1,102 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T11:00:21.437Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-12",
+        "summary": "Add an 808 bass instrument row to the sequencer. Synthesize its sound using the Web Audio API (sub-bass sine/triangle oscillator with a long decay and pitch envelope, characteristic of 808 bass drums). Include it in the sequencer grid, per-instrument controls (volume, cut, boost), MIDI export mapping, and WAV export rendering.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/types/sequencer.ts",
+          "frontend/src/hooks/useAudioEngine.ts",
+          "frontend/src/components/DrumSequencer.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/utils/midiExport.ts",
+          "frontend/src/utils/wavExport.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/types/sequencer.ts",
+          "frontend/src/hooks/useAudioEngine.ts",
+          "frontend/src/components/DrumSequencer.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/utils/midiExport.ts",
+          "frontend/src/utils/wavExport.ts"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add a Trap music genre preset to the genre selector. The preset must include a trap-appropriate BPM (around 140 bpm), a step pattern with rapid hi-hat rolls (e.g., 16th-note hi-hats with ghost notes), heavy kick on beats 1 and 3, snare on beat 3, and prominent 808 bass hits. Add it to the genrePresets.ts data and the GenreSelector component.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/data/genrePresets.ts",
+          "frontend/src/components/GenreSelector.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/data/genrePresets.ts"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Fix the pattern save/load functionality in the PatternLibrary component and its associated React Query hooks (useQueries.ts). Ensure that saving a named pattern persists it to the backend actor, the saved patterns list refreshes after save/delete, and loading a pattern correctly restores the full step grid and BPM into the sequencer state in App.tsx.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PatternLibrary.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PatternLibrary.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Add a dedicated 'Sequences' browser button in the main app UI (e.g., in the transport/header area). Clicking it opens a panel or modal that lists all saved sequences/patterns from the backend. Each entry should show the pattern name, genre, and BPM, with Load and Delete actions. This replaces or supplements the existing PatternLibrary panel with a more prominent, easily accessible entry point.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SequencesBrowser.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/TransportControls.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SequencesBrowser.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/TransportControls.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/DrumSequencer.tsx",
+    "frontend/src/components/PatternLibrary.tsx",
+    "frontend/src/components/SequencesBrowser.tsx",
+    "frontend/src/components/TransportControls.tsx",
+    "frontend/src/data/genrePresets.ts",
+    "frontend/src/hooks/useAudioEngine.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/types/sequencer.ts",
+    "frontend/src/utils/midiExport.ts",
+    "frontend/src/utils/wavExport.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

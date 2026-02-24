@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "A browser-based drum machine / beat creator web app with genre presets (dancehall, reggae, hip-hop, R&B, jazz, soca), step sequencer, BPM control, per-instrument faders and EQ knobs, visual keyboard/note display, pattern builder for snares/hi-hats/kicks, drag-and-drop custom samples, MIDI file export, and WAV/audio export.",
+  "architectural_notes": [
+    "Browser-based Web Audio API app — not a DAW plugin; outputs MIDI and WAV files for import into any DAW"
+  ],
+  "known_issues": [
+    "Pattern save/load functionality not yet fully working"
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-16-step-drum-sequencer-grid-on-the-frontend-with-rows-for-at-least-8-instruments-kick-snare-hi-hat-closed-hi-hat-open-clap-rimshot-tom-cymbal-each-cell-toggles-on-off-the-sequencer-plays-back-in-real-time-at-the-configured-bpm",
+      "title": "Build a 16-step drum sequencer grid on the frontend with rows for at least 8 instruments (Kick, Snare, Hi-Hat Closed, Hi-Hat Open, Clap, Rimshot, Tom, Cymbal). Each cell toggles on/off. The sequencer plays back in real time at the configured BPM.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-bpm-control-range-40-240-bpm-displayed-prominently-with-a-numeric-input-and-buttons-include-a-play-stop-reset-transport-control-bar",
+      "title": "Implement a BPM control (range 40–240 BPM) displayed prominently, with a numeric input and +/- buttons. Include a Play/Stop/Reset transport control bar.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-per-instrument-controls-a-volume-fader-vertical-or-horizontal-slider-a-high-frequency-cut-knob-low-pass-filter-and-a-turn-up-boost-knob-gain-each-instrument-row-should-display-these-controls-inline",
+      "title": "Add per-instrument controls: a volume fader (vertical or horizontal slider), a high-frequency cut knob (low-pass filter), and a turn-up/boost knob (gain). Each instrument row should display these controls inline.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-genre-preset-selector-supporting-at-minimum-dancehall-reggae-soca-r-b-hip-hop-jazz-selecting-a-genre-loads-a-preset-step-pattern-and-appropriate-default-sounds-for-each-instrument-row",
+      "title": "Add a genre preset selector supporting at minimum: Dancehall, Reggae, Soca, R&B, Hip-Hop, Jazz. Selecting a genre loads a preset step pattern and appropriate default sounds for each instrument row.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-mini-piano-keyboard-visual-display-at-least-2-octaves-that-highlights-the-note-being-triggered-for-melodic-tonal-drum-elements-e-g-toms-cowbell-allow-the-user-to-change-the-pitch-note-of-a-selected-instrument-by-clicking-a-key-on-the-keyboard",
+      "title": "Implement a mini piano keyboard visual display (at least 2 octaves) that highlights the note being triggered for melodic/tonal drum elements (e.g., toms, cowbell). Allow the user to change the pitch/note of a selected instrument by clicking a key on the keyboard.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-drag-and-drop-of-custom-audio-sample-files-wav-mp3-ogg-onto-any-instrument-row-to-replace-its-default-sound-store-the-sample-in-browser-memory-for-the-session",
+      "title": "Support drag-and-drop of custom audio sample files (WAV, MP3, OGG) onto any instrument row to replace its default sound. Store the sample in browser memory for the session.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-midi-file-export-convert-the-current-drum-pattern-step-sequence-and-bpm-into-a-standard-midi-file-mid-and-trigger-a-browser-download-map-each-instrument-to-a-general-midi-drum-channel-note",
+      "title": "Implement MIDI file export: convert the current drum pattern step sequence and BPM into a standard MIDI file (.mid) and trigger a browser download. Map each instrument to a General MIDI drum channel note.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-wav-audio-export-render-the-current-drum-pattern-using-the-web-audio-api-for-a-configurable-number-of-bars-and-trigger-a-browser-download-of-the-resulting-wav-file",
+      "title": "Implement WAV audio export: render the current drum pattern (using the Web Audio API) for a configurable number of bars and trigger a browser download of the resulting WAV file.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-pattern-save-load-panel-that-lets-the-user-name-and-save-their-current-pattern-to-the-backend-browse-saved-patterns-load-a-saved-pattern-into-the-sequencer-and-delete-patterns",
+      "title": "Add a pattern save/load panel that lets the user name and save their current pattern to the backend, browse saved patterns, load a saved pattern into the sequencer, and delete patterns.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-the-app-with-a-dark-studio-aesthetic-deep-charcoal-near-black-backgrounds-neon-accent-colors-amber-orange-for-active-elements-teal-for-controls-industrial-typography-and-a-hardware-inspired-layout-that-evokes-a-real-drum-machine-or-mixing-console",
+      "title": "Design the app with a dark studio aesthetic: deep charcoal/near-black backgrounds, neon accent colors (amber/orange for active elements, teal for controls), industrial typography, and a hardware-inspired layout that evokes a real drum machine or mixing console.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-808-bass-instrument-row-to-the-sequencer-synthesize-its-sound-using-the-web-audio-api-sub-bass-sine-triangle-oscillator-with-a-long-decay-and-pitch-envelope-characteristic-of-808-bass-drums-include-it-in-the-sequencer-grid-per-instrument-controls-volume-cut-boost-midi-export-mapping-and-wav-export-rendering",
+      "title": "Add an 808 bass instrument row to the sequencer. Synthesize its sound using the Web Audio API (sub-bass sine/triangle oscillator with a long decay and pitch envelope, characteristic of 808 bass drums). Include it in the sequencer grid, per-instrument controls (volume, cut, boost), MIDI export mapping, and WAV export rendering.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-trap-music-genre-preset-to-the-genre-selector-the-preset-must-include-a-trap-appropriate-bpm-around-140-bpm-a-step-pattern-with-rapid-hi-hat-rolls-e-g-16th-note-hi-hats-with-ghost-notes-heavy-kick-on-beats-1-and-3-snare-on-beat-3-and-prominent-808-bass-hits-add-it-to-the-genrepresets-ts-data-and-the-genreselector-component",
+      "title": "Add a Trap music genre preset to the genre selector. The preset must include a trap-appropriate BPM (around 140 bpm), a step pattern with rapid hi-hat rolls (e.g., 16th-note hi-hats with ghost notes), heavy kick on beats 1 and 3, snare on beat 3, and prominent 808 bass hits. Add it to the genrePresets.ts data and the GenreSelector component.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-pattern-save-load-functionality-in-the-patternlibrary-component-and-its-associated-react-query-hooks-usequeries-ts-ensure-that-saving-a-named-pattern-persists-it-to-the-backend-actor-the-saved-patterns-list-refreshes-after-save-delete-and-loading-a-pattern-correctly-restores-the-full-step-grid-and-bpm-into-the-sequencer-state-in-app-tsx",
+      "title": "Fix the pattern save/load functionality in the PatternLibrary component and its associated React Query hooks (useQueries.ts). Ensure that saving a named pattern persists it to the backend actor, the saved patterns list refreshes after save/delete, and loading a pattern correctly restores the full step grid and BPM into the sequencer state in App.tsx.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-dedicated-sequences-browser-button-in-the-main-app-ui-e-g-in-the-transport-header-area-clicking-it-opens-a-panel-or-modal-that-lists-all-saved-sequences-patterns-from-the-backend-each-entry-should-show-the-pattern-name-genre-and-bpm-with-load-and-delete-actions-this-replaces-or-supplements-the-existing-patternlibrary-panel-with-a-more-prominent-easily-accessible-entry-point",
+      "title": "Add a dedicated 'Sequences' browser button in the main app UI (e.g., in the transport/header area). Clicking it opens a panel or modal that lists all saved sequences/patterns from the backend. Each entry should show the pattern name, genre, and BPM, with Load and Delete actions. This replaces or supplements the existing PatternLibrary panel with a more prominent, easily accessible entry point.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Drum pad grid with multiple genre presets (dancehall, reggae, hip-hop, R&B, jazz, soca)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "BPM control and step sequencer for building drum patterns",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Per-instrument volume faders and EQ-style knobs (turn up / cut)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Visual keyboard / note display",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Pattern builder for snares, hi-hats, kicks and other drum elements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Drag-and-drop custom sample support with AI-assisted genre sound swapping",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "MIDI file export of created patterns",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "WAV/audio export of drum patterns",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Create a backend actor that stores user-created drum patterns, including pattern name, BPM, genre tag, step sequence data per instrument, and timestamp. Provide CRUD endpoints: save pattern, load pattern by ID, list all patterns, delete pattern.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add 808 bass/kick instrument support with appropriate sounds",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add Trap music genre preset with trap-style default patterns and sounds",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Add a sequences/patterns browser button/panel so users can view and switch between saved or built sequences",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "DrumCraft",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

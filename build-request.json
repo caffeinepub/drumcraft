@@ -1,0 +1,101 @@
+{
+  "kind": "build_request",
+  "title": "Add 808s, Trap Preset, Fix Pattern Save, and Sequences Browser",
+  "projectName": "DrumCraft",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Add an 808 bass instrument row to the sequencer. Synthesize its sound using the Web Audio API (sub-bass sine/triangle oscillator with a long decay and pitch envelope, characteristic of 808 bass drums). Include it in the sequencer grid, per-instrument controls (volume, cut, boost), MIDI export mapping, and WAV export rendering.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "can I add to the plugin, um, like 808s"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new '808' instrument row appears in the drum sequencer grid alongside the existing 8 instruments.",
+        "The 808 produces a deep sub-bass kick sound with pitch decay when triggered during playback.",
+        "Per-instrument volume, cut, and boost controls are available for the 808 row.",
+        "The 808 is included in MIDI export (mapped to an appropriate GM drum note, e.g., note 35 Bass Drum 2) and WAV export."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add a Trap music genre preset to the genre selector. The preset must include a trap-appropriate BPM (around 140 bpm), a step pattern with rapid hi-hat rolls (e.g., 16th-note hi-hats with ghost notes), heavy kick on beats 1 and 3, snare on beat 3, and prominent 808 bass hits. Add it to the genrePresets.ts data and the GenreSelector component.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "can I add trap music to, um, to the plugin"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Trap' button appears in the GenreSelector alongside Dancehall, Reggae, Soca, R&B, Hip-Hop, and Jazz.",
+        "Selecting Trap loads a preset step grid with fast hi-hat patterns, kick on beat 1 and 3, snare on beat 3, and 808 bass hits.",
+        "The BPM is set to approximately 140 when the Trap preset is loaded.",
+        "The Trap preset has a distinct accent color in the genre selector."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Fix the pattern save/load functionality in the PatternLibrary component and its associated React Query hooks (useQueries.ts). Ensure that saving a named pattern persists it to the backend actor, the saved patterns list refreshes after save/delete, and loading a pattern correctly restores the full step grid and BPM into the sequencer state in App.tsx.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "can we add the save function"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Entering a name and clicking Save in the PatternLibrary panel persists the current pattern (steps, BPM, genre) to the backend.",
+        "The saved patterns list updates immediately after a save or delete action.",
+        "Clicking a saved pattern in the list loads its step grid and BPM into the active sequencer without a page refresh.",
+        "Delete removes the pattern from the backend and it no longer appears in the list.",
+        "Error states are shown to the user if a backend operation fails."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add a dedicated 'Sequences' browser button in the main app UI (e.g., in the transport/header area). Clicking it opens a panel or modal that lists all saved sequences/patterns from the backend. Each entry should show the pattern name, genre, and BPM, with Load and Delete actions. This replaces or supplements the existing PatternLibrary panel with a more prominent, easily accessible entry point.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "a button where I could see, where I could use the sequences and stuff like that"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A clearly labeled 'Sequences' button is visible in the main UI header or transport bar at all times.",
+        "Clicking the button opens a panel or modal listing all backend-saved patterns.",
+        "Each pattern entry displays its name, genre tag, and BPM.",
+        "Load and Delete actions are available per pattern entry.",
+        "Loading a pattern from the sequences browser immediately populates the sequencer grid.",
+        "The panel can be closed to return to the main sequencer view."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui.",
+    "All Motoko backend logic must remain in the single actor at backend/main.mo.",
+    "The 808 instrument must use Web Audio API synthesis only — no external audio file dependencies."
+  ],
+  "nonGoals": [
+    "Adding any new backend data schema fields beyond what is needed for the 808 instrument step data.",
+    "Real-time collaboration or multi-user pattern sharing.",
+    "Changing the existing dark studio visual theme or layout for features unrelated to these requirements."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

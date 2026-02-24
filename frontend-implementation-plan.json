@@ -1,0 +1,128 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add 808s, Trap Preset, Fix Pattern Save, and Sequences Browser",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Add an 808 bass instrument row to the sequencer with Web Audio API synthesis, per-instrument controls, and export support",
+      "acceptanceCriteria": [
+        "A new '808' instrument row appears in the drum sequencer grid alongside the existing 8 instruments.",
+        "The 808 produces a deep sub-bass kick sound with pitch decay when triggered during playback.",
+        "Per-instrument volume, cut, and boost controls are available for the 808 row.",
+        "The 808 is included in MIDI export (mapped to an appropriate GM drum note, e.g., note 35 Bass Drum 2) and WAV export."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/sequencer.ts",
+          "operation": "modify",
+          "description": "Add BASS_808 to the Instrument enum, update INSTRUMENT_NAMES array to include '808', add MIDI note mapping for the 808 (note 35 Bass Drum 2), and update NUM_INSTRUMENTS constant to 9. Add default parameter values for the 808 instrument in DEFAULT_INSTRUMENT_PARAMS."
+        },
+        {
+          "path": "frontend/src/hooks/useAudioEngine.ts",
+          "operation": "modify",
+          "description": "Add a synthesize808Bass function that creates a deep sub-bass kick using Web Audio API with a sine/triangle oscillator, long decay envelope, and characteristic pitch sweep from ~150Hz down to ~40Hz. Wire the 808 into the playback scheduler so it triggers when its steps are active. Ensure the 808 has its own gain and filter nodes matching other instruments."
+        },
+        {
+          "path": "frontend/src/components/DrumSequencer.tsx",
+          "operation": "modify",
+          "description": "Update the grid rendering logic to display 9 instrument rows instead of 8, including the new 808 row. Ensure the 808 row has toggleable step cells, inline instrument controls (volume, cut, boost), and supports drag-and-drop sample loading if applicable."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update the sequencer state initialization to support 9 instruments instead of 8. Ensure the steps grid and instrumentParams state accommodate the new 808 instrument row."
+        },
+        {
+          "path": "frontend/src/utils/midiExport.ts",
+          "operation": "modify",
+          "description": "Update the MIDI export logic to include the 808 instrument, mapping it to MIDI note 35 (Bass Drum 2). Ensure the 808 steps are written to the MIDI track when active."
+        },
+        {
+          "path": "frontend/src/utils/wavExport.ts",
+          "operation": "modify",
+          "description": "Add offline rendering support for the 808 instrument in the WAV export function. Use the same 808 synthesis logic (sub-bass sine/triangle oscillator with pitch envelope and decay) in the OfflineAudioContext to render the 808 steps into the final WAV output."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add a Trap music genre preset with 140 BPM, rapid hi-hat rolls, heavy kick and snare, and prominent 808 bass hits",
+      "acceptanceCriteria": [
+        "A 'Trap' button appears in the GenreSelector alongside Dancehall, Reggae, Soca, R&B, Hip-Hop, and Jazz.",
+        "Selecting Trap loads a preset step grid with fast hi-hat patterns, kick on beat 1 and 3, snare on beat 3, and 808 bass hits.",
+        "The BPM is set to approximately 140 when the Trap preset is loaded.",
+        "The Trap preset has a distinct accent color in the genre selector."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/genrePresets.ts",
+          "operation": "modify",
+          "description": "Add a Trap genre preset to the genrePresets object with a BPM of 140, a distinctive accent color (e.g., deep purple or electric cyan), and a step pattern featuring rapid 16th-note hi-hat rolls, kick on beats 1 and 3, snare on beat 3, and prominent 808 bass hits. Ensure the grid array accommodates 9 instruments (including the new 808)."
+        },
+        {
+          "path": "frontend/src/components/GenreSelector.tsx",
+          "operation": "modify",
+          "description": "Add a 'Trap' button to the genre selector UI. Ensure it renders with the Trap genre's accent color and triggers the genre selection callback when clicked, loading the Trap preset into the sequencer."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Fix pattern save/load functionality to ensure patterns persist correctly, the list refreshes after save/delete, and loading restores the full sequencer state",
+      "acceptanceCriteria": [
+        "Entering a name and clicking Save in the PatternLibrary panel persists the current pattern (steps, BPM, genre) to the backend.",
+        "The saved patterns list updates immediately after a save or delete action.",
+        "Clicking a saved pattern in the list loads its step grid and BPM into the active sequencer without a page refresh.",
+        "Delete removes the pattern from the backend and it no longer appears in the list.",
+        "Error states are shown to the user if a backend operation fails."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Review and fix the useSavePattern, useDeletePattern, and useLoadPattern hooks to ensure they correctly call the backend actor methods, handle success/error states, and invalidate the patterns list query after mutations. Ensure the convertStepsToGrid utility correctly transforms backend step data into a 9-instrument boolean grid (accounting for the new 808 instrument)."
+        },
+        {
+          "path": "frontend/src/components/PatternLibrary.tsx",
+          "operation": "modify",
+          "description": "Fix the save, load, and delete action handlers to ensure they trigger the correct React Query mutations, update the UI state immediately, and display error messages to the user if backend operations fail. Ensure the patterns list re-fetches and displays updated data after save or delete actions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the pattern load callback in App.tsx correctly updates the sequencer state (steps grid, BPM, genre) when a pattern is loaded from the PatternLibrary. Verify that the loaded pattern's step data is correctly mapped to the 9-instrument grid state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Add a dedicated 'Sequences' browser button in the main UI that opens a panel or modal listing all saved patterns with Load and Delete actions",
+      "acceptanceCriteria": [
+        "A clearly labeled 'Sequences' button is visible in the main UI header or transport bar at all times.",
+        "Clicking the button opens a panel or modal listing all backend-saved patterns.",
+        "Each pattern entry displays its name, genre tag, and BPM.",
+        "Load and Delete actions are available per pattern entry.",
+        "Loading a pattern from the sequences browser immediately populates the sequencer grid.",
+        "The panel can be closed to return to the main sequencer view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SequencesBrowser.tsx",
+          "operation": "create",
+          "description": "Create a new SequencesBrowser component that renders a modal or slide-out panel displaying all saved patterns fetched via the useListAllPatterns query. Each pattern entry shows its name, genre tag, and BPM, with Load and Delete buttons. Include a close button to dismiss the panel. Use the existing PatternLibrary logic as a reference but design this as a more prominent, standalone browser UI."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add state to manage the visibility of the SequencesBrowser panel (e.g., isSequencesBrowserOpen). Wire the SequencesBrowser component into the main app layout, passing the pattern load and delete handlers. Ensure the SequencesBrowser can toggle visibility without disrupting sequencer playback."
+        },
+        {
+          "path": "frontend/src/components/TransportControls.tsx",
+          "operation": "modify",
+          "description": "Add a 'Sequences' button to the TransportControls UI (or another suitable location in the transport/header area). When clicked, this button triggers the callback to open the SequencesBrowser panel in App.tsx. Style the button to be clearly visible and accessible at all times."
+        }
+      ]
+    }
+  ]
+}

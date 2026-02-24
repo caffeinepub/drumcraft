@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    --background: 0.12 0.005 260;
+    --foreground: 0.92 0.01 260;
+    --card: 0.16 0.008 260;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.18 0.008 260;
+    --popover-foreground: 0.92 0.01 260;
+    --primary: 0.72 0.18 55;
+    --primary-foreground: 0.1 0.005 260;
+    --secondary: 0.22 0.01 260;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.2 0.008 260;
+    --muted-foreground: 0.55 0.01 260;
+    --accent: 0.65 0.18 195;
+    --accent-foreground: 0.1 0.005 260;
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.28 0.01 260;
+    --input: 0.22 0.01 260;
+    --ring: 0.72 0.18 55;
+    --neon-amber: 0.78 0.19 55;
+    --neon-teal: 0.72 0.17 195;
+    --neon-green: 0.72 0.2 145;
+    --panel-bg: 0.14 0.007 260;
+    --step-inactive: 0.2 0.01 260;
+    --step-active: 0.72 0.19 55;
+    --step-playing: 0.85 0.22 55;
+    --chart-1: 0.72 0.18 55;
+    --chart-2: 0.65 0.18 195;
+    --chart-3: 0.72 0.2 145;
+    --chart-4: 0.65 0.2 300;
+    --chart-5: 0.6 0.22 25;
+    --sidebar: 0.14 0.007 260;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.72 0.18 55;
+    --sidebar-primary-foreground: 0.1 0.005 260;
+    --sidebar-accent: 0.22 0.01 260;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.28 0.01 260;
+    --sidebar-ring: 0.72 0.18 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.14 0.007 260);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.3 0.01 260);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.72 0.18 55 / 0.6);
+  }
+}
+
+@layer components {
+  .neon-amber {
+    color: oklch(var(--neon-amber));
+  }
+  .neon-teal {
+    color: oklch(var(--neon-teal));
+  }
+  .neon-green {
+    color: oklch(var(--neon-green));
+  }
+
+  .step-btn {
+    @apply relative rounded-sm transition-all duration-75 cursor-pointer select-none;
+    background: oklch(var(--step-inactive));
+    border: 1px solid oklch(0.28 0.01 260);
+  }
+
+  .step-btn.active {
+    background: oklch(var(--step-active));
+    border-color: oklch(0.85 0.22 55);
+    box-shadow: 0 0 8px oklch(0.72 0.19 55 / 0.7), inset 0 0 4px oklch(0.85 0.22 55 / 0.3);
+  }
+
+  .step-btn.playing {
+    background: oklch(var(--step-playing));
+    border-color: oklch(0.95 0.25 55);
+    box-shadow: 0 0 14px oklch(0.85 0.22 55 / 0.9), inset 0 0 6px oklch(0.95 0.25 55 / 0.5);
+  }
+
+  .step-btn.current-step {
+    border-color: oklch(0.72 0.17 195 / 0.8);
+    box-shadow: 0 0 6px oklch(0.72 0.17 195 / 0.5);
+  }
+
+  .step-btn.active.current-step {
+    background: oklch(var(--step-playing));
+    border-color: oklch(0.95 0.25 55);
+    box-shadow: 0 0 16px oklch(0.85 0.22 55 / 1), inset 0 0 8px oklch(0.95 0.25 55 / 0.6);
+  }
+
+  .panel {
+    background: oklch(var(--panel-bg));
+    border: 1px solid oklch(0.28 0.01 260);
+    border-radius: 4px;
+  }
+
+  .panel-header {
+    background: oklch(0.18 0.01 260);
+    border-bottom: 1px solid oklch(0.28 0.01 260);
+    padding: 6px 12px;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: oklch(var(--neon-teal));
+  }
+
+  .knob-container {
+    @apply flex flex-col items-center gap-1;
+  }
+
+  .transport-btn {
+    @apply flex items-center justify-center rounded-sm font-semibold transition-all duration-150 cursor-pointer select-none;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .transport-btn.play {
+    background: oklch(0.55 0.18 145);
+    border: 1px solid oklch(0.72 0.2 145);
+    color: oklch(0.1 0.005 260);
+    box-shadow: 0 0 8px oklch(0.55 0.18 145 / 0.4);
+  }
+  .transport-btn.play:hover {
+    background: oklch(0.65 0.2 145);
+    box-shadow: 0 0 14px oklch(0.65 0.2 145 / 0.6);
+  }
+  .transport-btn.play.active {
+    background: oklch(0.72 0.2 145);
+    box-shadow: 0 0 18px oklch(0.72 0.2 145 / 0.8);
+  }
+
+  .transport-btn.stop {
+    background: oklch(0.22 0.01 260);
+    border: 1px solid oklch(0.35 0.01 260);
+    color: oklch(0.75 0.01 260);
+  }
+  .transport-btn.stop:hover {
+    background: oklch(0.28 0.01 260);
+    border-color: oklch(0.6 0.22 25);
+    color: oklch(0.85 0.01 260);
+  }
+
+  .transport-btn.reset {
+    background: oklch(0.22 0.01 260);
+    border: 1px solid oklch(0.35 0.01 260);
+    color: oklch(0.75 0.01 260);
+  }
+  .transport-btn.reset:hover {
+    background: oklch(0.28 0.01 260);
+    border-color: oklch(0.72 0.17 195);
+    color: oklch(0.85 0.01 260);
+  }
+
+  .piano-key-white {
+    @apply relative cursor-pointer transition-all duration-75;
+    background: oklch(0.88 0.005 260);
+    border: 1px solid oklch(0.5 0.01 260);
+    border-radius: 0 0 3px 3px;
+  }
+  .piano-key-white:hover {
+    background: oklch(0.95 0.005 260);
+  }
+  .piano-key-white.active {
+    background: oklch(0.78 0.19 55);
+    box-shadow: 0 0 8px oklch(0.72 0.19 55 / 0.7);
+  }
+
+  .piano-key-black {
+    @apply absolute cursor-pointer transition-all duration-75 z-10;
+    background: oklch(0.15 0.005 260);
+    border: 1px solid oklch(0.08 0.005 260);
+    border-radius: 0 0 2px 2px;
+  }
+  .piano-key-black:hover {
+    background: oklch(0.25 0.005 260);
+  }
+  .piano-key-black.active {
+    background: oklch(0.65 0.19 55);
+    box-shadow: 0 0 8px oklch(0.72 0.19 55 / 0.7);
+  }
+
+  .mono-text {
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .orbitron {
+    font-family: 'Orbitron', monospace;
+  }
+
+  .led-display {
+    font-family: 'Share Tech Mono', monospace;
+    background: oklch(0.08 0.005 260);
+    border: 1px solid oklch(0.28 0.01 260);
+    border-radius: 2px;
+    color: oklch(0.78 0.19 55);
+    text-shadow: 0 0 8px oklch(0.78 0.19 55 / 0.8);
+    padding: 2px 8px;
+  }
+
+  .genre-btn {
+    @apply px-3 py-1 rounded-sm text-xs font-semibold transition-all duration-150 cursor-pointer;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.08em;
+    background: oklch(0.2 0.01 260);
+    border: 1px solid oklch(0.3 0.01 260);
+    color: oklch(0.65 0.01 260);
+  }
+  .genre-btn:hover {
+    border-color: oklch(0.72 0.17 195 / 0.6);
+    color: oklch(0.85 0.01 260);
+  }
+  .genre-btn.selected {
+    background: oklch(0.65 0.18 195 / 0.2);
+    border-color: oklch(0.65 0.18 195);
+    color: oklch(0.72 0.17 195);
+    box-shadow: 0 0 8px oklch(0.65 0.18 195 / 0.3);
+  }
+
+  .fader-track {
+    background: oklch(0.12 0.005 260);
+    border: 1px solid oklch(0.25 0.01 260);
+    border-radius: 2px;
+  }
+
+  .fader-thumb {
+    background: oklch(0.72 0.17 195);
+    border: 1px solid oklch(0.85 0.17 195);
+    box-shadow: 0 0 6px oklch(0.72 0.17 195 / 0.5);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .drag-over {
+    border-color: oklch(0.72 0.17 195) !important;
+    background: oklch(0.65 0.18 195 / 0.1) !important;
+  }
+}
